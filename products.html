@@ -90,80 +90,10 @@
         </div>
     </footer>
 
-    <!-- <script>
-        const grid = document.getElementById('all-products-grid');
-        const catList = document.getElementById('category-list');
-
-        fetch('https://fakestoreapi.com/products/categories')
-            .then(res => res.json())
-            .then(categories => {
-                catList.innerHTML = `<button onclick="loadItems('all')" class="btn btn-sm btn-primary">All</button>`;
-                categories.forEach(c => {
-                    catList.innerHTML += `<button onclick="loadItems("${c}")" class="btn btn-sm btn-outline capitalize">${c}</button>`;
-                });
-            });
-
-        function loadItems(category) {
-            grid.innerHTML = '<span class="loading loading-spinner lg:col-span-4 mx-auto"></span>';
-            let url = 'https://fakestoreapi.com/products';
-            if(category !== 'all') url = `https://fakestoreapi.com/products/category/${category}`;
-
-            fetch(url)
-                .then(res => res.json())
-                .then(products => {
-                    grid.innerHTML = '';
-                    products.forEach(p => {
-                        grid.innerHTML += `
-                            <div class="card bg-white p-4 border hover:shadow-md transition">
-                                <figure class="h-48 bg-gray-50 rounded-md p-4">
-                                    <img src="${p.image}" class="h-full mx-auto">
-                                </figure>
-                                <div class="mt-4">
-                                    <span class="text-[10px] font-bold text-indigo-500 uppercase">${p.category}</span>
-                                    <h3 class="font-bold text-sm truncate">${p.title}</h3>
-                                    <p class="text-lg font-black mt-2">$${p.price}</p>
-                                    <div class="flex gap-2 mt-4">
-                                        <button onclick="showDetails(${p.id})" class="btn btn-xs btn-outline flex-1">Details</button>
-                                        <button class="btn btn-xs btn-primary flex-1">Add</button>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                    });
-                });
-        }
-        loadItems('all');
-        function showDetails(id) {
-    const modalContent = document.getElementById('modal-content');
-    modalContent.innerHTML = '<span class="loading loading-spinner mx-auto block"></span>';
-    product_modal.showModal();
-
-    fetch(`https://fakestoreapi.com/products/${id}`)
-        .then(res => res.json())
-        .then(p => {
-            modalContent.innerHTML = `
-                <div class="flex flex-col md:flex-row gap-6">
-                    <img src="${p.image}" class="h-60 object-contain mx-auto">
-                    <div>
-                        <h3 class="font-bold text-xl">${p.title}</h3>
-                        <p class="py-2 text-indigo-600 font-semibold uppercase text-xs">${p.category}</p>
-                        <p class="text-gray-600 text-sm leading-relaxed">${p.description}</p>
-                        <p class="text-2xl font-black mt-4">$${p.price}</p>
-                        <div class="flex gap-2 mt-2 items-center">
-                             <span class="badge badge-warning">⭐ ${p.rating.rate}</span>
-                             <span class="text-gray-400 text-xs">(${p.rating.count} reviews)</span>
-                        </div>
-                    </div>
-                </div>
-            `;
-        });
-}
-    </script> -->
     <script>
 const grid = document.getElementById('all-products-grid');
 const catList = document.getElementById('category-list');
 
-/* ---------- Load Categories ---------- */
 fetch('https://fakestoreapi.com/products/categories')
     .then(res => res.json())
     .then(categories => {
@@ -173,16 +103,15 @@ fetch('https://fakestoreapi.com/products/categories')
         `;
 
         categories.forEach(c => {
-            catList.innerHTML += `
-                <button onclick="loadItems('${c}')" 
-                    class="btn btn-sm btn-outline capitalize">
-                    ${c}
-                </button>
-            `;
-        });
+    const btn = document.createElement('button');
+    btn.className = "btn btn-sm btn-outline capitalize";
+    btn.innerText = c;
+    btn.onclick = () => loadItems(c);
+    catList.appendChild(btn);
+});
+
     });
 
-/* ---------- Load Products ---------- */
 function loadItems(category) {
     grid.innerHTML = `
         <span class="loading loading-spinner lg:col-span-4 mx-auto"></span>
@@ -200,7 +129,6 @@ function loadItems(category) {
 
             products.forEach(p => {
 
-                /* Create Star Rating */
                 const fullStars = Math.round(p.rating.rate);
                 let stars = '';
                 for(let i = 1; i <= 5; i++){
@@ -220,22 +148,19 @@ function loadItems(category) {
 
                         <div class="card-body p-4">
 
-                            <!-- Category -->
                             <span class="badge badge-outline badge-primary w-fit">
                                 ${p.category}
                             </span>
 
-                            <!-- Title -->
                             <h2 class="card-title text-sm line-clamp-2">
                                 ${p.title}
                             </h2>
 
-                            <!-- Price -->
+                        
                             <p class="text-xl font-bold text-indigo-600">
                                 $${p.price}
                             </p>
 
-                            <!-- Rating -->
                             <div class="flex items-center gap-1 text-sm">
                                 ${stars}
                                 <span class="text-gray-500 ml-2">
@@ -243,7 +168,6 @@ function loadItems(category) {
                                 </span>
                             </div>
 
-                            <!-- Buttons -->
                             <div class="card-actions mt-3">
                                 <button onclick="showDetails(${p.id})"
                                     class="btn btn-xs btn-outline flex-1">
@@ -264,7 +188,6 @@ function loadItems(category) {
 
 loadItems('all');
 
-/* ---------- Show Details Modal ---------- */
 function showDetails(id) {
     const modalContent = document.getElementById('modal-content');
     modalContent.innerHTML = `
@@ -316,10 +239,6 @@ function showDetails(id) {
         });
 }
 
-/* ---------- Add To Cart ---------- */
-function addToCart(id){
-    alert("Product Added to Cart ✅ (ID: " + id + ")");
-}
 </script>
 
 </body>
