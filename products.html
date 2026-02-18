@@ -6,6 +6,7 @@
     <title>SwiftCart | All Products</title>
     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
+     <script src="https://kit.fontawesome.com/e3f7d89b69.js" crossorigin="anonymous"></script>
 </head>
 <body class="bg-slate-50">
     <nav class="navbar bg-white border-b px-4 lg:px-20 sticky top-0 z-50">
@@ -16,8 +17,15 @@
             <ul class="menu menu-horizontal px-1 font-medium">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="products.html" class="text-indigo-600">Products</a></li>
+                <li><a>About</a></li>
+                <li><a>Contact</a></li>
             </ul>
         </div>
+         <div class="navbar-end">
+    <div class="flex">
+         <i class="fa-solid fa-cart-shopping p-2"></i>
+    </div>
+</div>
     </nav>
 
     <main class="py-10 px-4 lg:px-20">
@@ -29,22 +37,72 @@
         <div id="all-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             </div>
     </main>
+<dialog id="product_modal" class="modal">
+  <div class="modal-box w-11/24 max-w-2xl">
+    <div id="modal-content">
+      </div>
+    
+    <div class="modal-action gap-2">
+      <button class="btn btn-primary">Buy Now</button> <form method="dialog">
+        <button class="btn">Close</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+<footer class="bg-[#1a2332] text-white pt-16 pb-8 px-4 lg:px-20">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+            <div>
+                <h3 class="text-2xl font-bold text-indigo-400 mb-4">SwiftCart</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">Your one-stop shop for all your fashion and lifestyle needs. Quality products, fast delivery, and excellent support.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase text-xs tracking-widest text-gray-300">Quick Links</h4>
+                <ul class="text-sm text-gray-400 space-y-2">
+                    <li><a class="hover:text-white">Home</a></li>
+                    <li><a class="hover:text-white">Products</a></li>
+                    <li><a class="hover:text-white">About</a></li>
+                    <li><a class="hover:text-white">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase text-xs tracking-widest text-gray-300">Support</h4>
+                <ul class="text-sm text-gray-400 space-y-2">
+                    <li><a class="hover:text-white">FAQ</a></li>
+                    <li><a class="hover:text-white">Shipping</a></li>
+                    <li><a class="hover:text-white">Returns</a></li>
+                    <li><a class="hover:text-white">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase text-xs tracking-widest text-gray-300">Subscribe To Our Newsletter</h4>
+                <p class="text-sm text-gray-400 mb-4">The latest news, articles, and resources, sent to your inbox weekly.</p>
+                <div class="join w-full">
+                    <input class="input input-bordered join-item w-full bg-white text-black" placeholder="Enter your email" />
+                    <button class="btn btn-primary join-item">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-12 pt-6 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+            <p>© 2025 SwiftCart, Inc. All rights reserved.</p>
+            <div class="flex gap-4 mt-4 md:mt-0">
+                <span><i class="fa-brands fa-facebook"></i></span> <span><i class="fa-brands fa-square-twitter"></i></span> <span><i class="fa-brands fa-instagram"></i></span> <span><i class="fa-brands fa-linkedin"></i></span>
+            </div>
+        </div>
+    </footer>
 
-    <script>
+    <!-- <script>
         const grid = document.getElementById('all-products-grid');
         const catList = document.getElementById('category-list');
 
-        // ক্যাটাগরি বাটন তৈরি
         fetch('https://fakestoreapi.com/products/categories')
             .then(res => res.json())
             .then(categories => {
                 catList.innerHTML = `<button onclick="loadItems('all')" class="btn btn-sm btn-primary">All</button>`;
                 categories.forEach(c => {
-                    catList.innerHTML += `<button onclick="loadItems('${c}')" class="btn btn-sm btn-outline capitalize">${c}</button>`;
+                    catList.innerHTML += `<button onclick="loadItems("${c}")" class="btn btn-sm btn-outline capitalize">${c}</button>`;
                 });
             });
 
-        // প্রোডাক্ট লোড করার ফাংশন
         function loadItems(category) {
             grid.innerHTML = '<span class="loading loading-spinner lg:col-span-4 mx-auto"></span>';
             let url = 'https://fakestoreapi.com/products';
@@ -65,7 +123,7 @@
                                     <h3 class="font-bold text-sm truncate">${p.title}</h3>
                                     <p class="text-lg font-black mt-2">$${p.price}</p>
                                     <div class="flex gap-2 mt-4">
-                                        <button class="btn btn-xs btn-outline flex-1">Details</button>
+                                        <button onclick="showDetails(${p.id})" class="btn btn-xs btn-outline flex-1">Details</button>
                                         <button class="btn btn-xs btn-primary flex-1">Add</button>
                                     </div>
                                 </div>
@@ -74,9 +132,195 @@
                     });
                 });
         }
-
-        // শুরুতে সব প্রোডাক্ট দেখাও
         loadItems('all');
-    </script>
+        function showDetails(id) {
+    const modalContent = document.getElementById('modal-content');
+    modalContent.innerHTML = '<span class="loading loading-spinner mx-auto block"></span>';
+    product_modal.showModal();
+
+    fetch(`https://fakestoreapi.com/products/${id}`)
+        .then(res => res.json())
+        .then(p => {
+            modalContent.innerHTML = `
+                <div class="flex flex-col md:flex-row gap-6">
+                    <img src="${p.image}" class="h-60 object-contain mx-auto">
+                    <div>
+                        <h3 class="font-bold text-xl">${p.title}</h3>
+                        <p class="py-2 text-indigo-600 font-semibold uppercase text-xs">${p.category}</p>
+                        <p class="text-gray-600 text-sm leading-relaxed">${p.description}</p>
+                        <p class="text-2xl font-black mt-4">$${p.price}</p>
+                        <div class="flex gap-2 mt-2 items-center">
+                             <span class="badge badge-warning">⭐ ${p.rating.rate}</span>
+                             <span class="text-gray-400 text-xs">(${p.rating.count} reviews)</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+}
+    </script> -->
+    <script>
+const grid = document.getElementById('all-products-grid');
+const catList = document.getElementById('category-list');
+
+/* ---------- Load Categories ---------- */
+fetch('https://fakestoreapi.com/products/categories')
+    .then(res => res.json())
+    .then(categories => {
+        catList.innerHTML = `
+            <button onclick="loadItems('all')" 
+                class="btn btn-sm btn-primary">All</button>
+        `;
+
+        categories.forEach(c => {
+            catList.innerHTML += `
+                <button onclick="loadItems('${c}')" 
+                    class="btn btn-sm btn-outline capitalize">
+                    ${c}
+                </button>
+            `;
+        });
+    });
+
+/* ---------- Load Products ---------- */
+function loadItems(category) {
+    grid.innerHTML = `
+        <span class="loading loading-spinner lg:col-span-4 mx-auto"></span>
+    `;
+
+    let url = 'https://fakestoreapi.com/products';
+    if(category !== 'all') {
+        url = `https://fakestoreapi.com/products/category/${category}`;
+    }
+
+    fetch(url)
+        .then(res => res.json())
+        .then(products => {
+            grid.innerHTML = '';
+
+            products.forEach(p => {
+
+                /* Create Star Rating */
+                const fullStars = Math.round(p.rating.rate);
+                let stars = '';
+                for(let i = 1; i <= 5; i++){
+                    stars += i <= fullStars 
+                        ? '<span class="text-yellow-400">★</span>'
+                        : '<span class="text-gray-300">★</span>';
+                }
+
+                grid.innerHTML += `
+                    <div class="card bg-base-100 shadow-md hover:shadow-xl transition duration-300">
+                        
+                        <!-- Image -->
+                        <figure class="h-48 p-4 bg-gray-50">
+                            <img src="${p.image}" 
+                                 class="h-full object-contain mx-auto">
+                        </figure>
+
+                        <div class="card-body p-4">
+
+                            <!-- Category -->
+                            <span class="badge badge-outline badge-primary w-fit">
+                                ${p.category}
+                            </span>
+
+                            <!-- Title -->
+                            <h2 class="card-title text-sm line-clamp-2">
+                                ${p.title}
+                            </h2>
+
+                            <!-- Price -->
+                            <p class="text-xl font-bold text-indigo-600">
+                                $${p.price}
+                            </p>
+
+                            <!-- Rating -->
+                            <div class="flex items-center gap-1 text-sm">
+                                ${stars}
+                                <span class="text-gray-500 ml-2">
+                                    (${p.rating.rate})
+                                </span>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="card-actions mt-3">
+                                <button onclick="showDetails(${p.id})"
+                                    class="btn btn-xs btn-outline flex-1">
+                                    Details
+                                </button>
+                                <button onclick="addToCart(${p.id})"
+                                    class="btn btn-xs btn-primary flex-1">
+                                    Add to Cart
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                `;
+            });
+        });
+}
+
+loadItems('all');
+
+/* ---------- Show Details Modal ---------- */
+function showDetails(id) {
+    const modalContent = document.getElementById('modal-content');
+    modalContent.innerHTML = `
+        <span class="loading loading-spinner mx-auto block"></span>
+    `;
+    product_modal.showModal();
+
+    fetch(`https://fakestoreapi.com/products/${id}`)
+        .then(res => res.json())
+        .then(p => {
+
+            const fullStars = Math.round(p.rating.rate);
+            let stars = '';
+            for(let i = 1; i <= 5; i++){
+                stars += i <= fullStars 
+                    ? '<span class="text-yellow-400">★</span>'
+                    : '<span class="text-gray-300">★</span>';
+            }
+
+            modalContent.innerHTML = `
+                <div class="flex flex-col md:flex-row gap-6">
+                    <img src="${p.image}" 
+                         class="h-60 object-contain mx-auto">
+
+                    <div>
+                        <h3 class="font-bold text-xl">${p.title}</h3>
+
+                        <p class="badge badge-primary badge-outline mt-2">
+                            ${p.category}
+                        </p>
+
+                        <p class="text-gray-600 text-sm mt-3">
+                            ${p.description}
+                        </p>
+
+                        <p class="text-2xl font-black mt-4 text-indigo-600">
+                            $${p.price}
+                        </p>
+
+                        <div class="flex items-center gap-1 mt-2">
+                            ${stars}
+                            <span class="text-gray-400 text-xs">
+                                (${p.rating.count} reviews)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+}
+
+/* ---------- Add To Cart ---------- */
+function addToCart(id){
+    alert("Product Added to Cart ✅ (ID: " + id + ")");
+}
+</script>
+
 </body>
 </html>
